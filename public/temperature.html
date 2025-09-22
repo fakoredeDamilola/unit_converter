@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Unit Converter</h1>
+      <div class="tabs">
+        <a class="tabs__tab" href="length.html">Length</a>
+        <a class="tabs__tab" href="weight.html">Weight</a>
+        <a class="tabs__tab tabs__tab--active" href="#">Temperature</a>
+      </div>
+
+      <div class="content">
+        <div class="content__input">
+          <label for="temperature">Enter the temperature to convert</label>
+          <input type="text" id="temperature" name="temperature" />
+        </div>
+        <div class="content__input">
+          <label for="unitFrom">Unit to convert from</label>
+          <input type="text" id="unitFrom" name="unitFrom" />
+        </div>
+        <div class="content__input">
+          <label for="unitTo">Unit to convert to</label>
+          <input type="text" id="unitTo" name="unitTo" />
+        </div>
+        <button class="content__button">Convert</button>
+        <div class="content__result"></div>
+      </div>
+    </div>
+    <script>
+      const button = document.querySelector(".content__button");
+
+      button.addEventListener("click", async () => {
+        const temperature = document.querySelector("#temperature").value;
+        const from = document.querySelector("#unitFrom").value;
+        const to = document.querySelector("#unitTo").value;
+        console.log({ temperature, from, to });
+        if (temperature && from && to) {
+         const response = await fetch("/convert/temperature", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              value: temperature,
+              from,
+              to,
+            }),
+          });
+          const res = await response.json();
+          console.log({ res });
+          if (res.status === 200) {
+            document.querySelector(".content__result").innerHTML =
+                res.response;
+            } else {
+              document.querySelector(".content__result").innerHTML =
+                res.message;
+            }
+        }
+      });
+    </script>
+  </body>
+</html>

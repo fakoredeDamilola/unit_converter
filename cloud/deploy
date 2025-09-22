@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+STACK_NAME="MySecondCFNStack"
+CHANGESET_NAME="MyFirstChangeSet"
+TEMPLATE_FILE="file://deploy.yaml"
+
+aws cloudformation create-change-set \
+  --stack-name $STACK_NAME \
+  --change-set-name $CHANGESET_NAME \
+  --change-set-type CREATE \
+  --template-body $TEMPLATE_FILE \
+  --parameters ParameterKey=InstanceType,ParameterValue=${1:-t2.micro} \
+               ParameterKey=MyIPAddress,ParameterValue=${2:-102.89.83.25/32}
+
+echo "✅ Change set '$CHANGESET_NAME' created for stack '$STACK_NAME'."
+echo "👉 Review and execute it in the AWS CloudFormation Console."

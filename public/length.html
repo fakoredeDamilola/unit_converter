@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Unit Converter</h1>
+      <div class="tabs">
+        <a class="tabs__tab tabs__tab--active" href="#">Length</a>
+        <a class="tabs__tab" href="weight.html">Weight</a>
+        <a class="tabs__tab" href="temperature.html">Temperature</a>
+      </div>
+
+      <div class="content">
+        <div class="content__input">
+          <label for="length">Enter the length to convert</label>
+          <input type="text" id="length" name="length" />
+        </div>
+        <div class="content__input">
+          <label for="unitFrom">Unit to convert from</label>
+          <input type="text" id="unitFrom" name="unitFrom" />
+        </div>
+        <div class="content__input">
+          <label for="unitTo">Unit to convert to</label>
+          <input type="text" id="unitTo" name="unitTo" />
+        </div>
+        <button class="content__button">Convert</button>
+        <div class="content__result"></div>
+      </div>
+    </div>
+    <script>
+      const button = document.querySelector(".content__button");
+
+      button.addEventListener("click", async () => {
+        const length = document.querySelector("#length").value;
+        const from = document.querySelector("#unitFrom").value;
+        const to = document.querySelector("#unitTo").value;
+        console.log({ length, from, to });
+        if (length && from && to) {
+          const response = await fetch("/convert/length", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              value: length,
+              from,
+              to,
+            }),
+          });
+          const res = await response.json();
+          console.log({ res });
+          if (res.status === 200) {
+            document.querySelector(".content__result").innerHTML = res.response;
+          }else {
+            document.querySelector(".content__result").innerHTML = res.message;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
